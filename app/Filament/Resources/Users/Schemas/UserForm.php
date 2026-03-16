@@ -42,7 +42,9 @@ class UserForm
                             ->hiddenLabel(true)
                             ->password()
                             ->revealable()
-                            ->required(),
+                            ->required()
+                            ->minLength(12)
+                            ->visible(fn($operation, $get) => $operation != 'edit' || ($operation == 'edit' && !empty($get('password')))),
 
                     ]),
                 // ->suffixAction(
@@ -62,7 +64,7 @@ class UserForm
                 //     )
                 // ),
                 CheckboxList::make('roles')
-                    ->required()
+                    // ->required()
                     ->relationship(name: 'roles', titleAttribute: 'name')
                     ->saveRelationshipsUsing(function (Model $record, $state) {
                         $newRole = Role::whereIn('id', $state)->get();

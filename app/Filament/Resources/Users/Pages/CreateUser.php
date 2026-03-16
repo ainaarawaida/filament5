@@ -34,4 +34,11 @@ class CreateUser extends CreateRecord
 
         return $record;
     }
+
+    protected function getRedirectUrl(): string
+    {
+        $resource = static::getResource();
+
+        return $resource::getUrl('index');
+    }
 }
