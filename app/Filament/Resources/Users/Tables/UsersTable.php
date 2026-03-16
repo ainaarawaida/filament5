@@ -40,7 +40,6 @@ class UsersTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
                 TrashedFilter::make(),
             ])
             ->recordActions([
