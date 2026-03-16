@@ -4,13 +4,34 @@ namespace App\Filament\Resources\Users\Pages;
 
 use App\Filament\Resources\Users\UserResource;
 use Filament\Resources\Pages\CreateRecord;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class CreateUser extends CreateRecord
 {
     protected static string $resource = UserResource::class;
 
-    function genpassword(){
-        $this->data['password'] = Str::password(16);
+    protected function fillForm(): void
+    {
+        $this->callHook('beforeFill');
+
+        $this->form->fill([
+            'password' =>  Str::password(16),
+        ]);
+
+        $this->callHook('afterFill');
+    }
+
+    protected function handleRecordCreation(array $data): Model
+    {
+        $record = new ($this->getModel())($data);
+
+        if ($parentRecord = $this->getParentRecord()) {
+            return $this->associateRecordWithParent($record, $parentRecord);
+        }
+
+        $record->save();
+
+        return $record;
     }
 }
